@@ -1,89 +1,157 @@
 
 /*
-  SpendWise - Week 6 JavaScript Foundation
+   SpendWise - Week 6 Interactive Budget Tracker
 */
 
-// 1. Collect user input
-const userName = prompt("Welcome to SpendWise! What is your name?");
+// 1. STORE EXPENSES USING AN ARRAY
+let expenses = [];
+let monthlyBudget = 0;
 
-const budgetInput = prompt("Enter your monthly budget (KES):");
-const foodInput = prompt("Enter your food expenses (KES):");
-const transportInput = prompt("Enter your transport expenses (KES):");
-const otherInput = prompt("Enter your other expenses (KES):");
+// 2. CONNECT JAVASCRIPT TO HTML
+const budgetForm = document.getElementById("budget-form");
+const budgetInput = document.getElementById("budget-input");
+const expenseForm = document.getElementById("expense-form");
+const expenseName = document.getElementById("expense-name");
+const expenseCategory = document.getElementById("expense-category");
+const expenseAmount = document.getElementById("expense-amount");
+const totalBudgetDisplay = document.getElementById("total-budget");
+const totalExpensesDisplay = document.getElementById("total-expenses");
+const remainingBalanceDisplay = document.getElementById("remaining-balance");
+const expenseList = document.getElementById("expense-list");
+const budgetMessage = document.getElementById("budget-message");
 
-// 2. Convert input into numbers
-const monthlyBudget = Number(budgetInput);
-const foodExpenses = Number(foodInput);
-const transportExpenses = Number(transportInput);
-const otherExpenses = Number(otherInput);
-
-// 3. Store expense data
-const expenses = {
-    food: foodExpenses,
-    transport: transportExpenses,
-    other: otherExpenses
-};
-
-// 4. Function to calculate total expenses
-function calculateTotalExpenses(expenseData) {
-    return expenseData.food
-        + expenseData.transport
-        + expenseData.other;
+// 3. FORMAT MONEY
+function formatMoney(amount) {
+    return "KSh " + amount.toFixed(2);
 }
 
-// 5. Function to calculate remaining balance
-function calculateRemainingBalance(budget, totalExpenses) {
-    return budget - totalExpenses;
+// 4. CALCULATE TOTAL EXPENSES USING A LOOP
+function calculateTotalExpenses() {
+    let total = 0;
+
+    for (let i = 0; i < expenses.length; i++) {
+        total += expenses[i].amount;
+    }
+
+    return total;
 }
 
-// 6. Calculate the results
-const totalExpenses = calculateTotalExpenses(expenses);
+// 5. CALCULATE REMAINING BALANCE
+function calculateRemainingBalance() {
+    const totalExpenses = calculateTotalExpenses();
+    return monthlyBudget - totalExpenses;
+}
 
-const remainingBalance = calculateRemainingBalance(
-    monthlyBudget,
-    totalExpenses
-);
+// 6. DISPLAY EXPENSE RECORDS ON THE PAGE
+function displayExpenses() {
+    expenseList.innerHTML = "";
 
-// 7. Validate the inputs
-const inputs = [
-    monthlyBudget,
-    foodExpenses,
-    transportExpenses,
-    otherExpenses
-];
+    if (expenses.length === 0) {
+        expenseList.textContent = "No expenses recorded yet.";
+        return;
+    }
 
-const validInputs = inputs.every(
-    amount => Number.isFinite(amount) && amount >= 0
-);
+    for (let i = 0; i < expenses.length; i++) {
+        const expense = expenses[i];
 
-// 8. Display the budget report
-console.log("===== SpendWise Budget Report =====");
+        const expenseItem = document.createElement("div");
+        expenseItem.className = "expense-item";
 
-if (
-    userName === null ||
-    userName.trim() === "" ||
-    budgetInput === null ||
-    foodInput === null ||
-    transportInput === null ||
-    otherInput === null
-) {
-    console.log("Report cancelled. Please enter all required information.");
-} else if (!validInputs) {
-    console.log("Invalid input. Please enter non-negative numbers.");
-} else {
-    console.log(`Welcome, ${userName.trim()}!`);
-    console.log(`Monthly Budget: KES ${monthlyBudget.toFixed(2)}`);
-    console.log(`Food Expenses: KES ${foodExpenses.toFixed(2)}`);
-    console.log(`Transport Expenses: KES ${transportExpenses.toFixed(2)}`);
-    console.log(`Other Expenses: KES ${otherExpenses.toFixed(2)}`);
-    console.log(`Total Expenses: KES ${totalExpenses.toFixed(2)}`);
-    console.log(`Remaining Balance: KES ${remainingBalance.toFixed(2)}`);
+        const expenseDetails = document.createElement("span");
+        expenseDetails.textContent =
+            expense.name + " (" + expense.category + ") - " + formatMoney(expense.amount);
 
-    if (remainingBalance < 0) {
-        console.log("Warning: You have exceeded your budget!");
-    } else {
-        console.log("Great! You are within your budget.");
+        const deleteButton = document.createElement("button");
+        deleteButton.textContent = "Delete";
+        deleteButton.type = "button";
+        deleteButton.dataset.index = i;
+
+        expenseItem.appendChild(expenseDetails);
+        expenseItem.appendChild(deleteButton);
+        expenseList.appendChild(expenseItem);
     }
 }
 
-console.log("===== End of Report =====");
+// 7. UPDATE THE DASHBOARD USING THE DOM
+function updateDashboard() {
+    const totalExpenses = calculateTotalExpenses();
+    const remainingBalance = calculateRemainingBalance();
+
+    totalBudgetDisplay.textContent = formatMoney(monthlyBudget);
+    totalExpensesDisplay.textContent = formatMoney(totalExpenses);
+    remainingBalanceDisplay.textContent = formatMoney(remainingBalance);
+
+    displayExpenses();
+    updateBudgetMessage(totalExpenses, remainingBalance);
+}
+
+// 8. USE CONDITIONALS FOR BUDGET FEEDBACK
+function updateBudgetMessage(totalExpenses, remainingBalance) {
+    if (monthlyBudget <= 0) {
+        budgetMessage.textContent = "Please set your monthly budget to get started.";
+    } else if (remainingBalance < 0) {
+        budgetMessage.textContent = "Warning! You have exceeded your monthly budget.";
+    } else if (remainingBalance === 0) {
+        budgetMessage.textContent = "You have used your entire monthly budget.";
+    } else if (remainingBalance <= monthlyBudget * 0.2) {
+        budgetMessage.textContent =
+            "Careful! You have used most of your budget. Only 20% or less remains.";
+    } else {
+        budgetMessage.textContent = "Great job! You are managing your budget well.";
+    }
+}
+
+// 9. HANDLE THE MONTHLY BUDGET FORM
+budgetForm.addEventListener("submit", function(event) {
+    event.preventDefault();
+
+    const enteredBudget = Number(budgetInput.value);
+
+    if (!Number.isFinite(enteredBudget) || enteredBudget <= 0) {
+        alert("Please enter a valid budget greater than zero.");
+        return;
+    }
+
+    monthlyBudget = enteredBudget;
+    updateDashboard();
+    budgetForm.reset();
+});
+
+// 10. HANDLE THE ADD EXPENSE FORM
+expenseForm.addEventListener("submit", function(event) {
+    event.preventDefault();
+
+    const name = expenseName.value.trim();
+    const category = expenseCategory.value;
+    const amount = Number(expenseAmount.value);
+
+    if (name === "" || category === "" || !Number.isFinite(amount) || amount <= 0) {
+        alert("Please enter valid expense information.");
+        return;
+    }
+
+    const newExpense = {
+        name: name,
+        category: category,
+        amount: amount
+    };
+
+    expenses.push(newExpense);
+
+    updateDashboard();
+    expenseForm.reset();
+});
+
+// 11. HANDLE DELETE BUTTON CLICKS
+expenseList.addEventListener("click", function(event) {
+    if (event.target.tagName === "BUTTON") {
+        const expenseIndex = Number(event.target.dataset.index);
+
+        expenses.splice(expenseIndex, 1);
+
+        updateDashboard();
+    }
+});
+
+// 12. DISPLAY INITIAL DASHBOARD
+updateDashboard();

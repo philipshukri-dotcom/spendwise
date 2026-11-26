@@ -1,5 +1,5 @@
-/* SpendWise - Budget Tracker Styles */
 
+/* General Page Styling */
 * {
     margin: 0;
     padding: 0;
@@ -8,80 +8,169 @@
 
 body {
     font-family: Arial, sans-serif;
-    background-color: #f1f5f9;
+    background-color: #f4f7f6;
     color: #333;
     line-height: 1.6;
-    min-height: 100vh;
-    display: flex;
-    flex-direction: column;
 }
 
 /* Header */
 header {
-    background-color: #087f5b;
+    background-color: #14532d;
     color: white;
     text-align: center;
     padding: 30px 20px;
 }
 
 header h1 {
-    font-size: 36px;
-    margin-bottom: 8px;
+    font-size: 32px;
+    margin-bottom: 5px;
 }
 
-header p {
-    font-size: 16px;
-}
-
-/* Main content */
+/* Main Content */
 main {
     width: 90%;
-    max-width: 900px;
+    max-width: 1000px;
     margin: 30px auto;
-    flex: 1;
 }
 
-.welcome {
+section {
     background-color: white;
-    padding: 30px;
-    border-radius: 12px;
-    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+    padding: 25px;
+    margin-bottom: 25px;
+    border-radius: 10px;
+    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.08);
 }
 
-.welcome h2 {
-    color: #087f5b;
-    margin-bottom: 12px;
+h2 {
+    color: #14532d;
+    margin-bottom: 15px;
+}
+
+/* Welcome Section */
+.welcome {
+    text-align: center;
 }
 
 .welcome h3 {
-    margin-top: 25px;
-    margin-bottom: 15px;
-    color: #333;
+    margin: 20px 0;
 }
 
-/* Feature cards */
 .feature-card {
-    background-color: #e6fcf5;
-    border-left: 5px solid #087f5b;
-    padding: 18px;
-    margin-bottom: 15px;
+    display: inline-block;
+    background-color: #ecfdf5;
+    padding: 15px;
+    margin: 8px;
+    border-radius: 8px;
+    width: 28%;
+    vertical-align: top;
+}
+
+/* Forms */
+form {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+label {
+    font-weight: bold;
+}
+
+input,
+select {
+    padding: 12px;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+    font-size: 15px;
+    width: 100%;
+}
+
+/* Buttons */
+button {
+    background-color: #15803d;
+    color: white;
+    padding: 12px;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 16px;
+    font-weight: bold;
+}
+
+button:hover {
+    background-color: #166534;
+}
+
+/* Dashboard Cards */
+.dashboard-cards {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 15px;
+}
+
+.card {
+    background-color: #ecfdf5;
+    padding: 20px;
+    border-radius: 8px;
+    text-align: center;
+    border-left: 5px solid #15803d;
+}
+
+.card h3 {
+    font-size: 16px;
+    margin-bottom: 10px;
+}
+
+.card p {
+    font-size: 22px;
+    font-weight: bold;
+    color: #14532d;
+}
+
+/* Expense History */
+#expense-list {
+    margin-top: 15px;
+}
+
+.expense-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 12px;
+    margin-bottom: 10px;
+    background-color: #f0fdf4;
     border-radius: 6px;
 }
 
-.feature-card h4 {
-    color: #087f5b;
-    margin-bottom: 5px;
+/* Budget Feedback */
+#budget-message {
+    padding: 15px;
+    background-color: #ecfdf5;
+    border-radius: 6px;
+    font-weight: bold;
 }
 
 /* Footer */
 footer {
-    background-color: #064e3b;
+    background-color: #14532d;
     color: white;
     text-align: center;
     padding: 20px;
-    margin-top: 20px;
+    margin-top: 30px;
 }
 
-footer p {
-    margin: 5px 0;
+/* Responsive Design */
+@media (max-width: 650px) {
+    .dashboard-cards {
+        grid-template-columns: 1fr;
+    }
+
+    .feature-card {
+        width: 100%;
+        margin: 8px 0;
+    }
+
+    main {
+        width: 95%;
+    }
 }
